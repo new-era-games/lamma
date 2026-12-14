@@ -2,219 +2,45 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لَمّة — ألعاب على تليفونك ومع صحابك</title>
 <meta name="description" content="لَمّة: دومينو وشطرنج وبلياردو. العب على تليفون واحد أو مع صحابك أونلاين.">
 <meta name="theme-color" content="#12002A">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2312002A'/><circle cx='13' cy='19' r='7' fill='%23F7F7F2'/><rect x='7' y='17' width='12' height='4' fill='%23D32B1E'/><path d='M20 22 L30 6' stroke='%23F5C64F' stroke-width='2.4' stroke-linecap='round'/></svg>">
 <style>
-  :root{
-    --bg-top:#2B0B52; --bg-bottom:#0B0016;
-    --gold:#F5C64F; --gold-deep:#C8912B; --gold-light:#FFE79A;
-    --panel:#2E1150; --edge:rgba(233,180,76,.45);
-    --text:#FFFFFF; --muted:#C3B2DC;
-  }
+  :root{--bg:#0B0016}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;background:var(--bg)}
   body{
-    min-height:100vh;
-    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(1100px 600px at 50% -10%, rgba(139,47,201,.55), transparent 70%),
-      radial-gradient(700px 500px at 90% 110%, rgba(245,198,79,.10), transparent 70%),
-      linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
-    display:flex; justify-content:center;
-    padding:28px 18px 40px;
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg);
+    overflow-x:hidden;
   }
-  .wrap{width:100%;max-width:520px}
-
-  /* ---------- العلامة ---------- */
-  .brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
-  .crown{width:52px;height:36px}
-  .wordmark{
-    font-size:52px;font-weight:900;letter-spacing:6px;line-height:1;
-    background:linear-gradient(180deg,var(--gold-light),var(--gold) 45%,var(--gold-deep));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin:0;
+  .page{position:relative;width:100%;max-width:1080px;line-height:0}
+  .page img{
+    display:block;width:100%;height:auto;
+    border:0;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;
   }
-  .brand-ar{font-size:19px;font-weight:800;color:var(--gold);letter-spacing:2px;margin:0}
-  .tagline{
-    text-align:center;color:var(--muted);font-size:15px;line-height:1.7;
-    margin:14px auto 0;max-width:420px;
+  /* invisible hit area exactly over the gold button */
+  .apk{
+    position:absolute;
+    left:5.5556%;
+    top:34.1146%;
+    width:88.8889%;
+    height:8.4896%;
+    display:block;
+    border-radius:16px;
+    text-indent:-9999px;overflow:hidden;
+    touch-action:manipulation;
   }
-
-  /* ---------- زر التحميل ---------- */
-  .download{
-    display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px;
-  }
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    width:100%;max-width:360px;height:62px;border-radius:18px;
-    background:linear-gradient(180deg,var(--gold-light),var(--gold) 40%,var(--gold-deep));
-    color:#2A1200;font-size:20px;font-weight:900;text-decoration:none;
-    border:none;cursor:pointer;
-    box-shadow:0 10px 26px rgba(245,198,79,.28), inset 0 1px 0 rgba(255,255,255,.6);
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .btn:active{transform:translateY(2px);box-shadow:0 6px 16px rgba(245,198,79,.24)}
-  .btn svg{width:26px;height:26px;flex:0 0 auto}
-  .btn.soon{
-    background:linear-gradient(180deg,#4A3A66,#2A1B42);
-    color:var(--muted);box-shadow:none;cursor:default;
-  }
-  .meta{font-size:13px;color:var(--muted);text-align:center;line-height:1.6}
-
-  /* ---------- الألعاب ---------- */
-  .games{display:flex;gap:10px;margin-top:26px}
-  .game{
-    flex:1;background:linear-gradient(160deg,#3A1763,#2E1150);
-    border:1px solid var(--edge);border-radius:16px;padding:12px 8px;
-    display:flex;flex-direction:column;align-items:center;gap:7px;
-    box-shadow:0 8px 18px rgba(0,0,0,.35);
-  }
-  .game svg{width:34px;height:34px}
-  .game span{font-size:12.5px;font-weight:700;color:#EFE6FF}
-
-  /* ---------- خطوات التركيب ---------- */
-  .steps{
-    margin-top:24px;background:rgba(46,17,80,.75);
-    border:1px solid var(--edge);border-radius:18px;padding:16px 18px;
-  }
-  .steps h2{
-    margin:0 0 10px;font-size:15px;font-weight:800;color:var(--gold);
-    display:flex;align-items:center;gap:8px;
-  }
-  .steps ol{margin:0;padding:0 18px 0 0;color:#EDE6F8;font-size:14px;line-height:2}
-  .steps li{padding-inline-start:2px}
-  .steps b{color:var(--gold-light);font-weight:700}
-
-  footer{margin-top:26px;text-align:center;color:#8E7EA8;font-size:12px;line-height:1.9}
-  .fine{margin-top:10px;text-align:center;color:#6F6187;font-size:11px;line-height:1.8}
-  .dot{color:var(--gold);margin:0 6px}
+  .apk:focus-visible{outline:3px solid #FFE79A;outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="brand">
-    <svg class="crown" viewBox="0 0 64 44" aria-hidden="true">
-      <path d="M6 34 L10 12 L22 22 L32 6 L42 22 L54 12 L58 34 Z"
-            fill="#F5C64F" stroke="#C8912B" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="10" cy="10" r="3.4" fill="#FFE79A"/>
-      <circle cx="32" cy="4" r="3.4" fill="#FFE79A"/>
-      <circle cx="54" cy="10" r="3.4" fill="#FFE79A"/>
-    </svg>
-    <h1 class="wordmark">LAMMA</h1>
-    <p class="brand-ar">لَمّة</p>
-  </div>
-
-  <p class="tagline">
-    دومينو، شطرنج، وبلياردو.<br>
-    العب لوحدك ضد الكمبيوتر، أو اعمل غرفة بكود والعب مع صحابك أونلاين.
-  </p>
-
-  <div class="download">
-    <a class="btn" id="dl" href="#" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2" stroke="#2A1200" stroke-width="2.4"
-              stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M4 17.5v1.2A2.3 2.3 0 0 0 6.3 21h11.4A2.3 2.3 0 0 0 20 18.7v-1.2"
-              stroke="#2A1200" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-      <span id="dl-label">حمّل التطبيق</span>
-    </a>
-    <p class="meta" id="meta">أندرويد · 33 ميجا · الإصدار 1.20.13</p>
-  </div>
-
-  <div class="games">
-    <div class="game">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="9" width="26" height="14" rx="3" fill="#FFFDF2" stroke="#B9A87F" stroke-width="1.6"/>
-        <line x1="16" y1="9" x2="16" y2="23" stroke="#B9A87F" stroke-width="1.6"/>
-        <circle cx="9.5" cy="13" r="1.7" fill="#1A1A1A"/><circle cx="9.5" cy="19" r="1.7" fill="#1A1A1A"/>
-        <circle cx="22.5" cy="16" r="1.7" fill="#1A1A1A"/>
-      </svg>
-      <span>دومينو</span>
-    </div>
-    <div class="game">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="4" y="4" width="24" height="24" rx="2" fill="#E9D3B0" stroke="#8B5A2B" stroke-width="1.6"/>
-        <rect x="4" y="4" width="6" height="6" fill="#8B5A2B"/><rect x="16" y="4" width="6" height="6" fill="#8B5A2B"/>
-        <rect x="10" y="10" width="6" height="6" fill="#8B5A2B"/><rect x="22" y="10" width="6" height="6" fill="#8B5A2B"/>
-        <rect x="4" y="16" width="6" height="6" fill="#8B5A2B"/><rect x="16" y="16" width="6" height="6" fill="#8B5A2B"/>
-        <rect x="10" y="22" width="6" height="6" fill="#8B5A2B"/><rect x="22" y="22" width="6" height="6" fill="#8B5A2B"/>
-      </svg>
-      <span>شطرنج</span>
-    </div>
-    <div class="game">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <defs><clipPath id="ballClip"><circle cx="12.5" cy="20.5" r="7.6"/></clipPath></defs>
-        <path d="M29 3 L17 15" stroke="#F5C64F" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M17 15 L15.2 16.8" stroke="#2F6FB5" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="12.5" cy="20.5" r="7.6" fill="#F7F7F2" stroke="#C9C9C2" stroke-width="1.2"/>
-        <g clip-path="url(#ballClip)">
-          <ellipse cx="12.5" cy="20.5" rx="7.6" ry="3.1" fill="#D32B1E"/>
-        </g>
-        <circle cx="10.2" cy="17.6" r="1.5" fill="#FFFFFF" opacity=".85"/>
-      </svg>
-      <span>بلياردو</span>
-    </div>
-  </div>
-
-  <div class="steps">
-    <h2>
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3v11m0 0 4-4m-4 4-4-4" stroke="#F5C64F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#F5C64F" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      طريقة التحميل
-    </h2>
-    <ol>
-      <li>دوس <b>حمّل التطبيق</b> واستنى الملف ينزل على تليفونك.</li>
-      <li>هتلاقي الملف في التنزيلات باسم <b>lamma.apk</b>.</li>
-      <li>لو ظهرت رسالة <b>السماح بالتحميل من مصدر غير معروف</b>، وافق عليها.</li>
-    </ol>
-  </div>
-
-  <footer>
-    اللعبة مجانية<span class="dot">·</span>أندرويد 7 وأحدث
-    <br>
-    مفيش موسيقى في التطبيق — أصوات اللعب بس.
-  </footer>
-
-  <p class="fine">
-    اللعبة للتسلية في وقت فراغك. إحنا غير مسؤولين عن أي وقت يضيع في اللعب، ولا عن ترك الصلاة أو عقوق الوالدين.
-  </p>
-</div>
-
-<script>
-  // رابط التحميل: نقطة واحدة تتغيّر بعد ما الـ Release يطلع.
-  // لو الاسم لسه فيه GITHUB_USER يبقى الزر بيقول "قريب" ومش بينزّل حاجة.
-  const ASSET = "lamma.apk";
-  const REPO = "lamma";
-
-  // المستخدم بيتعرف لوحده من العنوان: username.github.io
-  // فمفيش أي إعداد مطلوب بعد ما الموقع يطلع على GitHub Pages.
-  let user = "GITHUB_USER";
-  const host = location.hostname || "";
-  if (host.endsWith(".github.io")) user = host.split(".")[0];
-
-  const url = "https://github.com/" + user + "/" + REPO +
-              "/releases/latest/download/" + ASSET;
-  const ready = user !== "GITHUB_USER" && user.length > 1;
-
-  const btn = document.getElementById("dl");
-  const label = document.getElementById("dl-label");
-  if (ready) {
-    btn.href = url;
-  } else {
-    btn.classList.add("soon");
-    label.textContent = "التحميل قريب";
-    btn.removeAttribute("href");
-    document.getElementById("meta").textContent =
-      "أندرويد · 33 ميجا · الإصدار 1.20.13 — الرابط بيتظبط";
-  }
-</script>
+  <main class="page">
+    <img src="lamma-page.png" width="1080" height="1920" alt="لَمّة — دومينو، شطرنج، وبلياردو. حمّل التطبيق.">
+    <a class="apk" href="https://github.com/new-era-games/lamma/releases/latest/download/lamma.apk" aria-label="حمّل التطبيق">حمّل التطبيق</a>
+  </main>
 </body>
 </html>
