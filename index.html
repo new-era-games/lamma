@@ -13,11 +13,12 @@
   html,body{margin:0;padding:0;background:var(--bg)}
   body{
     min-height:100vh;min-height:100dvh;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;flex-direction:column;align-items:center;
     background:var(--bg);
     overflow-x:hidden;
   }
-  .page{position:relative;width:100%;max-width:1080px;line-height:0}
+  main{width:100%;max-width:1080px;display:flex;flex-direction:column;align-items:stretch}
+  .page{position:relative;width:100%;max-width:1080px;line-height:0;margin:0 auto}
   .page img{
     display:block;width:100%;height:auto;
     border:0;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;
@@ -35,12 +36,109 @@
     touch-action:manipulation;
   }
   .apk:focus-visible{outline:3px solid #FFE79A;outline-offset:3px}
+
+  /* ---------- screenshots ---------- */
+  .shots{
+    position:relative;
+    width:100%;max-width:1080px;margin:0 auto;
+    padding:22px 0 44px;
+    background:
+      radial-gradient(90% 34% at 50% 0%, rgba(124,58,237,.30), rgba(11,0,22,0) 72%),
+      var(--bg);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+  }
+  .shots::before{
+    content:"";position:absolute;top:0;left:8%;right:8%;height:1px;
+    background:linear-gradient(to right,rgba(245,198,79,0),rgba(245,198,79,.55),rgba(245,198,79,0));
+  }
+  .shots-head{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:0 22px;margin:0 0 18px;
+  }
+  .shots-head .rule{
+    flex:0 1 58px;height:1px;
+    background:linear-gradient(to left,rgba(245,198,79,.75),rgba(245,198,79,0));
+  }
+  .shots-head .rule:last-child{
+    background:linear-gradient(to right,rgba(245,198,79,.75),rgba(245,198,79,0));
+  }
+  .shots h2{
+    margin:0;font-size:19px;line-height:1.5;font-weight:700;letter-spacing:.01em;
+    background:linear-gradient(180deg,#FFE79A 0%,#F7CB5C 45%,#D9A331 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(245,198,79,.28));
+    white-space:nowrap;
+  }
+  .rail{
+    display:flex;gap:14px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:18px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    padding:6px 18px 20px;
+    scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .shot{
+    margin:0;position:relative;flex:0 0 auto;
+    width:min(66vw,270px);
+    padding:3px;border-radius:20px;
+    background:linear-gradient(155deg,#FBE2A0 0%,#F3C24C 26%,#B8832A 52%,#EFC66A 76%,#9C691B 100%);
+    box-shadow:0 16px 30px rgba(0,0,0,.62),0 0 16px rgba(245,198,79,.13);
+    scroll-snap-align:start;
+  }
+  .shot::after{
+    content:"";position:absolute;inset:3px;border-radius:17px;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .shot img{display:block;width:100%;height:auto;border-radius:17px;background:#12002A}
+  .swipe-hint{
+    margin:2px 0 0;text-align:center;
+    font-size:11.5px;line-height:1.4;color:rgba(245,198,79,.62);
+    letter-spacing:.02em;
+  }
+  @media (min-width:760px){
+    .shots{padding:34px 0 56px}
+    .shots h2{font-size:22px}
+    .shots-head{margin-bottom:26px}
+    .rail{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+      overflow:visible;padding:6px 26px 0;max-width:880px;margin:0 auto;
+    }
+    .shot{width:auto;border-radius:22px;padding:3px}
+    .shot img{border-radius:19px}
+    .shot::after{border-radius:19px}
+    .swipe-hint{display:none}
+  }
 </style>
 </head>
 <body>
-  <main class="page">
+<main>
+  <div class="page">
     <img src="lamma-page.png" width="1080" height="1920" alt="لَمّة — دومينو، شطرنج، وبلياردو. حمّل التطبيق.">
     <a class="apk" href="https://github.com/new-era-games/lamma/releases/latest/download/lamma.apk" aria-label="حمّل التطبيق">حمّل التطبيق</a>
-  </main>
+  </div>
+
+  <section class="shots" aria-labelledby="shots-title">
+    <div class="shots-head">
+      <span class="rule" aria-hidden="true"></span>
+      <h2 id="shots-title">من جوه اللعبة</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="rail">
+      <figure class="shot"><img src="shot-1-home.webp" width="810" height="1800" alt="شاشة البداية: اختَر دومينو أو شطرنج أو بلياردو، واعمل غرفة أو العب أونلاين" decoding="async"></figure>
+      <figure class="shot"><img src="shot-2-domino.webp" width="810" height="1800" alt="لعبة الدومينو على طاولة خضرا، والطقم في إيدك" loading="lazy" decoding="async"></figure>
+      <figure class="shot"><img src="shot-3-chess.webp" width="810" height="1800" alt="لعبة الشطرنج بالنقلة المتاحة مضوّية" loading="lazy" decoding="async"></figure>
+      <figure class="shot"><img src="shot-4-billiards.webp" width="810" height="1800" alt="البلياردو، وخط التصويب مرسوم على الطاولة" loading="lazy" decoding="async"></figure>
+      <figure class="shot"><img src="shot-5-shop.webp" width="810" height="1800" alt="متجر الأشكال: طاولات الدومينو والشطرنج والبلياردو" loading="lazy" decoding="async"></figure>
+      <figure class="shot"><img src="shot-6-leaderboard.webp" width="810" height="1800" alt="التصنيف: ترتيب اللاعبين بالنقاط" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <p class="swipe-hint">اسحب تشوف الباقي</p>
+  </section>
+</main>
 </body>
 </html>
